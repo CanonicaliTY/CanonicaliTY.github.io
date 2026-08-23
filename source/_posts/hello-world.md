@@ -3,8 +3,6 @@ title: Starting Again
 date: 2026-01-20 10:34:41
 categories:
   - Notes
-tags:
-  - blog
 ---
 
 This is a small marker for the point when I rebuilt the site as a proper Hexo project instead of keeping only the generated HTML.

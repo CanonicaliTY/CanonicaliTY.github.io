@@ -1,5 +1,5 @@
 <div id="archives">
-    <% let posts = []; %>
+    <% let posts = site.posts.data.slice(); %>
     <div class="categories-tags">
         <% let prev; %>
         <% site.categories.forEach((category) => { %>
@@ -20,13 +20,12 @@
         </span>
         <% if (is_category(category.name)) { %>
         <%
-            posts = category.posts;
-            posts.data.sort((a, b) => b.date - a.date);
+            posts = category.posts.data.slice();
         %>
         <% } %>
         <% }); %>
     </div>
-    <% posts.forEach((post) => { %>
+    <% posts.sort((a, b) => b.date - a.date).forEach((post) => { %>
     <div class="timeline">
         <div class="timeline-tail"></div>
         <div class="timeline-content">
@@ -43,26 +42,6 @@
                         </span>
                         <%= post.categories.data[0].name %>
                     </a>
-                </span>
-                <% } %>
-                <% if (post.tags && post.tags.data.length !== 0) { %>
-                <span class="tags">
-                    <span class="icon">
-                        <i class="fa-solid fa-tags fa-fw"></i>
-                    </span>
-                    <% let prev; %>
-                    <% post.tags.data.forEach((tag) => { %>
-                    <span class="tag">
-                        <%
-                            const colors = theme.colors.filter((color) => color !== prev);
-                            let id = Math.floor(Math.random() * colors.length);
-                            prev = colors[id];
-                        %>
-                        <a href="<%- url_for(tag.path) %>" style="color: <%- colors[id] %>">
-                            <%= tag.name %>
-                        </a>
-                    </span>
-                    <% }); %>
                 </span>
                 <% } %>
             </div>

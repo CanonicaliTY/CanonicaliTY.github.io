@@ -1,0 +1,102 @@
+<%
+    const timeOptions = [];
+    for (let minutes = 0; minutes < 24 * 60; minutes += 30) {
+        const hour = Math.floor(minutes / 60);
+        const minute = minutes % 60;
+        const suffix = hour < 12 ? "AM" : "PM";
+        const displayHour = hour % 12 || 12;
+        timeOptions.push({
+            value: `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`,
+            label: `${displayHour}:${String(minute).padStart(2, "0")} ${suffix}`
+        });
+    }
+%>
+<main id="glm" class="glm-page">
+    <header class="glm-heading">
+        <div class="glm-title">
+            <span class="glm-mark" aria-hidden="true"><i class="fa-solid fa-earth-europe"></i></span>
+            <div>
+                <p><a href="<%- url_for('/tools/') %>">Tools</a> / GLM</p>
+                <h1>GLM</h1>
+            </div>
+        </div>
+        <div class="glm-day" role="group" aria-label="Day">
+            <button class="is-active" type="button" data-day-offset="0" aria-pressed="true">Today</button>
+            <button type="button" data-day-offset="1" aria-pressed="false">Tomorrow</button>
+        </div>
+    </header>
+
+    <section class="glm-friends" aria-label="Friends and availability">
+        <% [
+            { zone: "Europe/London", label: "United Kingdom", color: "blue" },
+            { zone: "America/Chicago", label: "St. Louis", color: "rose" },
+            { zone: "Asia/Shanghai", label: "China", color: "mint" }
+        ].forEach((friend, index) => { %>
+        <article class="glm-friend" data-person="<%= index %>" data-color="<%= friend.color %>">
+            <div class="glm-friend-head">
+                <span class="glm-swatch" aria-hidden="true"></span>
+                <strong class="glm-zone-title"><%= friend.label %></strong>
+            </div>
+            <label class="glm-field">
+                <span>Time zone</span>
+                <span class="glm-select-wrap">
+                    <select class="glm-zone">
+                        <option value="Europe/London" <%= friend.zone === "Europe/London" ? "selected" : "" %>>United Kingdom</option>
+                        <option value="America/Chicago" <%= friend.zone === "America/Chicago" ? "selected" : "" %>>St. Louis</option>
+                        <option value="America/New_York">Atlanta</option>
+                        <option value="America/Los_Angeles">Los Angeles</option>
+                        <option value="Asia/Shanghai" <%= friend.zone === "Asia/Shanghai" ? "selected" : "" %>>China</option>
+                        <option value="Asia/Tokyo">Japan</option>
+                    </select>
+                    <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                </span>
+            </label>
+            <div class="glm-times">
+                <label class="glm-field">
+                    <span>From</span>
+                    <span class="glm-select-wrap">
+                        <select class="glm-start">
+                            <option value="">Any</option>
+                            <% timeOptions.forEach((time) => { %>
+                            <option value="<%= time.value %>"><%= time.label %></option>
+                            <% }); %>
+                        </select>
+                        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                    </span>
+                </label>
+                <label class="glm-field">
+                    <span>Until</span>
+                    <span class="glm-select-wrap">
+                        <select class="glm-end">
+                            <option value="">Any</option>
+                            <% timeOptions.forEach((time) => { %>
+                            <option value="<%= time.value %>"><%= time.label %></option>
+                            <% }); %>
+                        </select>
+                        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                    </span>
+                </label>
+            </div>
+            <p class="glm-condition" aria-live="polite">Any time</p>
+        </article>
+        <% }); %>
+    </section>
+
+    <section class="glm-board" aria-labelledby="glm-board-title">
+        <header class="glm-board-head">
+            <h2 id="glm-board-title">Time zone comparison</h2>
+        </header>
+        <div id="glm-lanes" class="glm-lanes"></div>
+        <div class="glm-overlap-row">
+            <div class="glm-lane-name">
+                <span class="glm-overlap-icon" aria-hidden="true"><i class="fa-solid fa-circle-nodes"></i></span>
+                <span><strong>Overlap</strong></span>
+            </div>
+            <div class="glm-track glm-overlap-track" aria-label="Shared availability">
+                <div class="glm-grid" aria-hidden="true"></div>
+                <div id="glm-overlap" class="glm-range glm-range-overlap"></div>
+            </div>
+        </div>
+    </section>
+
+</main>

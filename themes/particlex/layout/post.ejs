@@ -19,26 +19,6 @@
             </a>
         </span>
         <% } %>
-        <% if (page.tags && page.tags.data.length !== 0) { %>
-        <span class="tags">
-            <span class="icon">
-                <i class="fa-solid fa-tags fa-fw"></i>
-            </span>
-            <% let prev; %>
-            <% page.tags.data.forEach((tag) => { %>
-            <span class="tag">
-                <%
-                    const colors = theme.colors.filter((color) => color !== prev);
-                    let id = Math.floor(Math.random() * colors.length);
-                    prev = colors[id];
-                %>
-                <a href="<%- url_for(tag.path) %>" style="color: <%- colors[id] %>">
-                    <%= tag.name %>
-                </a>
-            </span>
-            <% }); %>
-        </span>
-        <% } %>
     </div>
     <% if (theme.crypto.enable && typeof page.secret !== "undefined") { %>
     <% const CryptoJS = getCryptoJS(); %>

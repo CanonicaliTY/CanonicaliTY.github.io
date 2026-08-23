@@ -15,6 +15,8 @@
     document.addEventListener(
         "click",
         (event) => {
+            if (event.target.closest("#glm input, #glm select")) return;
+
             const activeEffects = document.querySelectorAll(".click-kaomoji");
             if (activeEffects.length >= maxEffects) activeEffects[0].remove();
 

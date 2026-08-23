@@ -11,7 +11,7 @@ background:
 # Loading image
 loading: /images/loading.gif
 
-# Optional colors for category and tag
+# Optional colors for categories
 colors:
     - "#ffa2c4"
     - "#00bcd4"
@@ -40,10 +40,10 @@ menu:
         name: bookmark
         theme: solid
         link: /categories
-    Tags:
-        name: tags
+    Tools:
+        name: toolbox
         theme: solid
-        link: /tags
+        link: /tools
 
 # Side info card
 card:

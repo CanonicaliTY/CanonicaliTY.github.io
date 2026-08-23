@@ -3,17 +3,19 @@
     if (is_home()) type = "index";
     if (is_post() || is_page()) type = "post";
     if (is_category() || page.type === "categories") type = "categories";
-    if (is_tag() || page.type === "tags") type = "tags";
+    if (page.type === "tools") type = "tools";
+    if (page.type === "glm") type = "glm";
     if (is_archive()) type = "archives";
     let title = page.title + " | " + config.title;
     if (is_home()) title = config.title;
     if (is_post() || is_page()) title = page.title + " | " + config.title;
     if (is_category()) title = "Categories: " + page.category + " | " + config.title;
-    if (is_tag()) title = "Tags: " + page.tag + " | " + config.title;
     if (is_archive()) title = "Archives | " + config.title;
     let bodyClass = "page-listing";
     if (is_home()) bodyClass = "page-home";
     else if (is_post()) bodyClass = "page-post";
+    else if (type === "glm") bodyClass = "page-tool page-glm";
+    else if (type === "tools") bodyClass = "page-tool page-tools";
     else if (is_page()) bodyClass = "page-page";
 %>
 <!DOCTYPE html>
@@ -56,6 +58,9 @@
     </div>
     <script src="<%- url_for("/js/main.js") %>?v=<%- theme.asset_version %>"></script>
     <script src="<%- url_for("/js/site-effects.js") %>?v=<%- theme.asset_version %>"></script>
+    <% if (type === "glm") { %>
+    <script src="<%- url_for("/js/glm.js") %>?v=<%- theme.asset_version %>"></script>
+    <% } %>
     <% if (theme.live2d && theme.live2d.enable) { %>
     <script src="<%- url_for("/js/live2d-widget.js") %>?v=<%- theme.asset_version %>"></script>
     <% } %>

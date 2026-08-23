@@ -3,12 +3,6 @@ title: "A Year 3 Lab Note: Measuring Z→ℓ⁺ℓ⁻ with ATLAS Open Data and a
 date: 2026-07-10 15:00:00
 categories:
   - Physics
-tags:
-  - ATLAS
-  - collider physics
-  - Z boson
-  - FSR
-  - open data
 ---
 
 This is a note on my Year 3 lab experiment analysing Z-boson dilepton production with ATLAS Open Data, written here in case I forget the details a few years from now.
