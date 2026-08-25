@@ -160,7 +160,6 @@
 
     const boundaryEvents = (ranges, windowStart, windowEnd) => {
         const span = windowEnd - windowStart;
-        const tickSpan = span / TICK_COUNT;
         const events = [];
 
         ranges.forEach((range) => {
@@ -170,8 +169,6 @@
             ].forEach((boundary) => {
                 if (!boundary.value || boundary.instant <= windowStart || boundary.instant >= windowEnd) return;
 
-                const nearestTick = windowStart + Math.round((boundary.instant - windowStart) / tickSpan) * tickSpan;
-                if (Math.abs(boundary.instant - nearestTick) < 60 * 1000) return;
                 if (events.some((event) => Math.abs(event.instant - boundary.instant) < 60 * 1000)) return;
 
                 events.push({ instant: boundary.instant });
