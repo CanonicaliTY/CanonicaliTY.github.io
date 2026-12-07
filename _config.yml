@@ -14,7 +14,7 @@ language: en
 timezone: Europe/London
 
 # URL
-url: https://canonicality.top
+url: https://canonicality.uk
 permalink: :year/:month/:day/:title/
 permalink_defaults:
 pretty_urls:

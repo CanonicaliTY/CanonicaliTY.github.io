@@ -1,6 +1,6 @@
 # CanonicaliTY Blog
 
-Source repository for Tingyu Chen's Hexo blog at `canonicality.top`.
+Source repository for Tingyu Chen's Hexo blog at https://canonicality.uk.
 
 ## Structure
 
